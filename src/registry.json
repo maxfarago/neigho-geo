@@ -93,6 +93,62 @@
           "placeholder": "I wish…"
         }
       ]
+    },
+    {
+      "id": "spider-horse",
+      "title": "Spider-Horse",
+      "tagline": "With great horsepower",
+      "status": "live",
+      "board": "64",
+      "playUrl": "https://spider.max.horse",
+      "repo": "maxfarago/spider-horse",
+      "screen": "Spider-Horse is a 3D game about a horse swinging on webs through a Manhattan-inspired city. Players swing, dive, zip to ledges and launch off rooftops in Free Roam or deliver parcels in Pony Express. Suggestions can cover movement, controls, missions, the city, camera, visuals, sound or bugs.",
+      "still": "/stills/spider-horse.jpg",
+      "cart": { "color": "#e32636" },
+      "presets": [
+        {
+          "id": "swinging",
+          "label": "SWINGING",
+          "description": "Swings, zips and launches",
+          "placeholder": "When I let go at the top of a swing…"
+        },
+        {
+          "id": "missions",
+          "label": "MISSIONS",
+          "description": "Pony Express and new challenges",
+          "placeholder": "A delivery where I have to…"
+        },
+        {
+          "id": "city",
+          "label": "CITY",
+          "description": "Streets, rooftops and landmarks",
+          "placeholder": "The skyline could use…"
+        },
+        {
+          "id": "visuals",
+          "label": "VISUALS",
+          "description": "Camera, light and effects",
+          "placeholder": "When I dive, the camera could…"
+        },
+        {
+          "id": "sound",
+          "label": "SOUND",
+          "description": "Music and sound effects",
+          "placeholder": "When a web catches…"
+        },
+        {
+          "id": "bug",
+          "label": "BUG",
+          "description": "Something's off",
+          "placeholder": "When I land on a rooftop…"
+        },
+        {
+          "id": "other",
+          "label": "OTHER",
+          "description": "Doesn't fit a chip",
+          "placeholder": "I wish…"
+        }
+      ]
     }
   ]
 }

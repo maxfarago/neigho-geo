@@ -1,6 +1,9 @@
 import registry from "./registry.json";
 import boxIcon from "pixelarticons/svg/box.svg?raw";
 import gamepadIcon from "pixelarticons/svg/gamepad.svg?raw";
+import speedIcon from "pixelarticons/svg/speed-fast.svg?raw";
+import flagIcon from "pixelarticons/svg/flag.svg?raw";
+import buildingIcon from "pixelarticons/svg/building-community.svg?raw";
 import imageIcon from "pixelarticons/svg/image.svg?raw";
 import musicIcon from "pixelarticons/svg/music.svg?raw";
 import bugIcon from "pixelarticons/svg/bug.svg?raw";
@@ -12,6 +15,9 @@ const MAX = 800;
 const ICONS = {
   prop: boxIcon,
   gameplay: gamepadIcon,
+  swinging: speedIcon,
+  missions: flagIcon,
+  city: buildingIcon,
   visuals: imageIcon,
   sound: musicIcon,
   bug: bugIcon,
@@ -92,7 +98,8 @@ class MhRequestModal extends HTMLElement {
     this.#updateSubmitState();
     document.body.classList.add("modal-open");
     this.dialog.showModal();
-    this.textarea.focus();
+    this.dialog.scrollTop = 0;
+    if (this.dialog.scrollHeight <= this.dialog.clientHeight) this.textarea.focus();
   }
 
   #renderChips() {

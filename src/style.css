@@ -40,10 +40,8 @@ button:disabled { cursor: not-allowed; opacity: 0.45 }
 .page {
   position: relative;
   z-index: 1;
-  height: 100svh;
-  height: 100dvh;
-  max-height: 100dvh;
-  overflow: hidden;
+  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -53,11 +51,10 @@ button:disabled { cursor: not-allowed; opacity: 0.45 }
 
 .grid {
   flex: 1 1 auto;
-  min-height: 0;
-  width: min(920px, 100%);
+  width: min(1120px, 100%);
   display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(144px, 1fr);
   gap: 8px;
 }
 
@@ -68,6 +65,8 @@ button:disabled { cursor: not-allowed; opacity: 0.45 }
   background: #111;
 }
 .shot {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -282,9 +281,11 @@ button:disabled { cursor: not-allowed; opacity: 0.45 }
   padding: 0 4px;
 }
 @media (max-width: 400px) {
+  .mh-form { padding: 14px; gap: 10px }
   .mh-form header { gap: 8px }
-  .mh-game { width: 80px }
-  .mh-game-name { font-size: 15px }
+  .mh-game, .mh-game-image { width: 56px }
+  .mh-game-image { height: 56px }
+  .mh-game-name { font-size: clamp(11px, 3.5vw, 14px) }
 }
 .mh-chips { display: flex; flex-wrap: wrap; gap: 8px }
 .mh-chip {
@@ -305,6 +306,10 @@ button:disabled { cursor: not-allowed; opacity: 0.45 }
 }
 .mh-chip-icon { display: inline-flex; width: 24px; height: 24px; flex: none }
 .mh-chip-icon svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges }
+@media (max-width: 400px) {
+  .mh-chip { font-size: 10px; padding: 6px; gap: 5px }
+  .mh-chip-icon { width: 20px; height: 20px }
+}
 .mh-chip.on { border-color: var(--red); background: #391715 }
 @media (hover: hover) {
   .mh-chip:hover:not(:disabled) { background: #333; border-color: #fff }
@@ -346,25 +351,21 @@ button:disabled { cursor: not-allowed; opacity: 0.45 }
 @media (min-width: 720px) {
   html, body { height: auto }
   .page {
-    height: auto;
-    min-height: 100svh;
-    max-height: none;
-    overflow: visible;
     justify-content: center;
     gap: 28px;
     padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
   }
   .grid {
     flex: none;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-auto-rows: auto;
     gap: 12px;
   }
-  .tile { aspect-ratio: 1 }
-  .cover { padding: 22px; gap: 10px }
-  .cover h2 { font-size: 28px }
-  .cover p { font-size: 10px }
-  .play, .suggest { min-height: 48px; font-size: 10px }
+  .tile { aspect-ratio: 1; container-type: inline-size }
+  .cover { padding: 5%; gap: 10px }
+  .cover h2 { font-size: min(7cqw, 28px) }
+  .cover p { font-size: min(3.5cqw, 10px) }
+  .play, .suggest { min-height: 48px; font-size: min(3.2cqw, 10px) }
   .jp { font-size: clamp(36px, 5vw, 64px) }
   .en { font-size: clamp(40px, 5.5vw, 72px) }
   .rule { margin: 10px 0 12px }
