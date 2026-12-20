@@ -13,6 +13,7 @@ function select(id) {
     const on = el.dataset.id === id;
     el.classList.toggle("on", on);
     el.setAttribute("aria-selected", String(on));
+    if (on) el.scrollIntoView({ block: "nearest" });
   }
 }
 

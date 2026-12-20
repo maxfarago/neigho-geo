@@ -12,6 +12,7 @@ games are added in `src/registry.json`: play url, repo, still, and feature-sugge
 
 - [Umatamari](https://umatamari.max.horse) — [`maxfarago/umatamari`](https://github.com/maxfarago/umatamari)
 - [Unbridled](https://unbridled.max.horse) — [`maxfarago/unbridled`](https://github.com/maxfarago/unbridled)
+- [Spider-Horse](https://spider.max.horse) — [`maxfarago/spider-horse`](https://github.com/maxfarago/spider-horse)
 
 #### user-requested feature flow:
 
